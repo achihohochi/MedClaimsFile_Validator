@@ -385,8 +385,7 @@ This same architecture can later be described as:
 - validator -> domain rules engine
 
 ### Clearinghouse Translation
-This is how you should explain the connection:
-> The application demonstrates a regulated-data pattern: structured records are ingested, validated, separated into accepted or rejected outcomes, and stored with traceability. In a financial domain like Clearinghouse, Inc., the records and rules differ, but the architecture pattern is the same.
+> The application demonstrates a regulated-data pattern: structured records are ingested, validated, separated into accepted or rejected outcomes, and stored with traceability. In any industry domain dealing with files, transmissions, tranforms. the records and rules differ, but the architecture patterns are similiar
 
 ---
 
