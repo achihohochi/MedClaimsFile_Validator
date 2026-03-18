@@ -2,7 +2,7 @@
 
 ## 1. Document Purpose
 
-This Product Requirements Document defines a **local-first, security-conscious MVP** for a healthcare claims ingestion application that can be built and run entirely on a local machine using VS Code and Claude Code.
+This Product Requirements Document defines a **local-first, security-conscious MVP** for a healthcare claims ingestion application that can be built and run entirely on a local machine as MVP.
 
 The MVP is intentionally designed to be:
 - fast to build
@@ -10,7 +10,7 @@ The MVP is intentionally designed to be:
 - safe to run locally
 - architecturally similar to regulated, data-intensive systems used in organizations like CaliPayorHealth, Inc. and Clearinghouse, Inc.
 
-The design emphasizes the same patterns highlighted in the requirements: secure and scalable application development, Java-based APIs and distributed systems, big-data-oriented solution design, and data mesh concepts such as domain ownership and data products. This role explicitly calls for leadership over secure, scalable, high-quality solutions and experience with Java technologies, microservices, APIs, distributed systems, AWS/big data, and data mesh concepts. fileciteturn0file0L6-L12 fileciteturn0file0L14-L22
+The design emphasizes the same patterns highlighted in the requirements: secure and scalable application development, Java-based APIs and distributed systems, big-data-oriented solution design, and data mesh concepts such as domain ownership and data products. Will need to extend further to be secure, scalable, as microservices, APIs, operating in distributed systems, AWS/Azure, and as a data mesh 
 
 ---
 
@@ -27,7 +27,7 @@ Accept claim submissions through a local API, validate them against core busines
 ### Core Principle
 **No record is trusted until validated.**
 
-System accepts JSON input representing transformed EDI 837 data or modern API-based claim submissions.
+System accepts JSON input representing transformed EDI 837 data or as modern API-based claim submissions like FHIR/HL-7.
 
 ---
 
@@ -74,13 +74,6 @@ It is also easy to translate conceptually to Clearinghouse, Inc.-style workloads
 - rejection handling for invalid records
 - auditability and traceability
 
-### Clearinghouse Translation
-In Clearinghouse, Inc.-like environments, the payload would not be a healthcare claim. It would be some form of regulated or operational financial data. The application pattern remains the same:
-- receive structured data
-- validate it
-- accept or reject it
-- preserve a trusted record of what happened
-
 This makes the architecture **domain-agnostic** while still being concrete enough to build quickly.
 
 ---
@@ -99,14 +92,14 @@ This makes the architecture **domain-agnostic** while still being concrete enoug
 - simple test workflow using curl or Postman
 
 ### Out of Scope for MVP
-- Azure deployment
-- Docker
+- Azure/AWS deployment
+- Docker integration (not yet)
 - databases
 - authentication and authorization
 - UI/frontend
 - batch file ingestion
 - AI-assisted mapping
-- EDI 837 parsing
+- EDI 837 specific parsing
 - PHI-grade production compliance features
 
 ---
@@ -194,12 +187,6 @@ For local MVP use, the system should return a response within 2 seconds for a no
 ### Primary User
 Developer building and testing the system locally in VS Code.
 
-### Secondary User
-Interview panel or engineering reviewer who needs to understand:
-- what the application does
-- why it was designed this way
-- how it would translate to a regulated enterprise setting
-
 ---
 
 ## 9. User Stories
@@ -276,13 +263,11 @@ Mitigation: use clear Java packages and interfaces.
 - local logs -> centralized telemetry platform
 
 ### Clearinghouse Translation
-This application can be described as simulating a common regulated-data pattern used in financial environments:
+This application can be described as simulating a common regulated-data pattern used in various industry environments:
 1. ingest structured records
 2. validate them against rules
 3. route accepted and rejected records separately
 4. preserve traceability for operational and audit purposes
-
-That is the explainable bridge between the healthcare claims use case and a Clearinghouse, Inc.-style data system.
 
 ---
 
