@@ -6,7 +6,6 @@ This Product Requirements Document defines a **local-first, security-conscious M
 
 The MVP is intentionally designed to be:
 - fast to build
-- easy to explain to interviewers and peers
 - safe to run locally
 - architecturally similar to regulated, data-intensive systems used in organizations like CaliPayorHealth, Inc. and Clearinghouse, Inc.
 
