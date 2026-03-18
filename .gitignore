@@ -1,0 +1,58 @@
+# === Build artifacts ===
+target/
+build/
+*.jar
+*.war
+*.class
+
+# === Maven ===
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+
+# === IDE ===
+.idea/
+*.iml
+*.iws
+*.ipr
+.project
+.classpath
+.settings/
+.factorypath
+.vscode/
+*.swp
+*.swo
+*~
+.nb-gradle/
+
+# === OS ===
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# === Logs ===
+*.log
+logs/
+
+# === Environment / secrets ===
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+credentials.json
+
+# === Runtime data ===
+data/accepted/*.json
+data/rejected/*.json
+!data/accepted/.gitkeep
+!data/rejected/.gitkeep
+
+# === Project-specific ===
+plan/BUILD_STEP_BY_STEP.md
